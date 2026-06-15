@@ -1,0 +1,12 @@
+# backend/users/urls.py
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from .views import UserViewSet, RoleViewSet
+
+router = DefaultRouter()
+router.register(r'users/roles', RoleViewSet)
+router.register(r'users', UserViewSet)
+
+urlpatterns = [
+    path('', include(router.urls)),
+]
